@@ -1,0 +1,312 @@
+package @cezeri.@concert
+
+use @cezeri.@stage.Boat
+use @cezeri.@stage.Bow
+use @cezeri.@stage.Curtain
+use @cezeri.@stage.Deer
+use @cezeri.@stage.Drum
+use @cezeri.@stage.Fire
+use @cezeri.@stage.Flute
+use @cezeri.@stage.HandDrum
+use @cezeri.@stage.Harp
+use @cezeri.@stage.Human
+use @cezeri.@stage.Rattle
+use @cezeri.@stage.Sky
+use @cezeri.@stage.Stage
+use @cezeri.@stage.Story
+use @cezeri.@stage.Teller
+
+# First the boat plays its own tune, and then the first age: stone, wood and fire, then those who gather and those who hunt. All tasks begin together, each waits for its round, and then goes on until the boat stands still.
+
+def Curtain curtain
+def Sky sky
+def Human somebody
+def Stage stage
+def Teller teller
+def Boat boat
+def Flute copper_flute
+def Harp harp
+def Drum low_drum
+def Drum high_drum
+def Drum stones
+def Drum sticks
+def Drum log
+def Fire fire
+def Rattle rattle
+def Bow bow
+def Deer deer
+def Flute flute
+def HandDrum drum
+
+# The plan: who comes in when.
+const Number stones_come 1
+const Number sticks_come 4
+const Number log_comes 7
+const Number fire_comes 10
+const Number rattle_comes 13
+const Number bow_comes 16
+const Number bow_plays 23
+const Number flute_comes 24
+const Number drum_comes 36
+const Number rounds 44
+const Number breath_count 3
+const Number tune_count 2
+const Number tune_rounds 4
+
+const Number loud 1
+const Number soft 0.6
+
+# One round of the axle in the boat is two seconds.
+const Time quarter 250.millisecond
+const Time half 500.millisecond
+const Time long_step 750.millisecond
+const Time one_second 1.second
+const Time whole 2.second
+const Time two_rounds 4.second
+const Time to_read 9.second
+
+const Number low_la 110
+const Number low_re 146.83
+const Number re 587.33
+const Number fa 698.46
+const Number sol 783.99
+const Number la 880
+const Number high_do 1046.5
+
+# What is told. The words stand in the folder 'words'.
+def Story boat_story
+def Story sky_story
+def Story stone_story
+def Story stick_story
+def Story log_story
+def Story fire_story
+def Story rattle_story
+def Story bow_story
+def Story deer_story
+def Story flute_story
+def Story drum_story
+def Story who_dreamed_it
+
+script Concert
+   intent
+      "First the boat of Ismail al-Jazari plays by itself. Then the sky, in silence, and somebody who stands up. The boat turns until the first age is over, and all that play go on beside it. In the end only the fire is left, and whoever made it writes his name."
+   end intent
+   trigger
+      curtain.opened
+   end trigger
+   work
+      await Overture overture
+      task StoneBeat stone_beat
+      task StickBeat stick_beat
+      task LogBeat log_beat
+      task KeepFire keep_fire
+      task RattleBeat rattle_beat
+      task Hunt hunt
+      task FirstBreath first_breath
+      task DrumBeat drum_beat
+      somebody.sit()
+      await sky.appear(two_rounds)
+      teller.tell(sky_story)
+      await somebody.rise(one_second)
+      await somebody.look_up(whole)
+      await boat.play(rounds)
+      stage.write(who_dreamed_it)
+      wait to_read
+      await curtain.close(two_rounds)
+   end work
+end script
+
+# The four musicians of the boat. Every line is a peg on the axle.
+script Overture
+   work
+      teller.tell(boat_story)
+      await boat.wake_up(whole)
+      task DeepBeat deep_beat
+      task BrightBeat bright_beat
+      task LongBreath long_breath
+      await HarpTune harp_tune
+      await deep_beat
+      await bright_beat
+      await long_breath
+      wait one_second
+      await boat.rise(whole)
+   end work
+end script
+
+# The two tambourines share one beat, and it is called duyek. This one says dum.
+script DeepBeat
+   work
+      repeat tune_rounds.turn
+         await low_drum.strike(loud, one_second)
+         await low_drum.strike(loud, one_second)
+      end repeat
+   end work
+end script
+
+# And this one says tek.
+script BrightBeat
+   work
+      repeat tune_rounds.turn
+         await high_drum.rest(quarter)
+         await high_drum.strike(loud, half)
+         await high_drum.strike(soft, long_step)
+         await high_drum.strike(loud, half)
+      end repeat
+   end work
+end script
+
+# Water pushes the air through a whistle, so its breath is long.
+script LongBreath
+   work
+      repeat tune_count.turn
+         await copper_flute.play(re, whole)
+         await copper_flute.play(la, one_second)
+         await copper_flute.play(re, one_second)
+      end repeat
+   end work
+end script
+
+# The tune that the bone flute plays later, much slower.
+script HarpTune
+   work
+      repeat tune_count.turn
+         await harp.pluck(low_re, quarter)
+         await harp.pluck(re, quarter)
+         await harp.pluck(sol, quarter)
+         await harp.pluck(la, quarter)
+         await harp.pluck(high_do, half)
+         await harp.pluck(la, quarter)
+         await harp.pluck(sol, quarter)
+         await harp.pluck(low_la, quarter)
+         await harp.pluck(fa, quarter)
+         await harp.pluck(sol, quarter)
+         await harp.pluck(fa, quarter)
+         await harp.pluck(re, one_second)
+      end repeat
+   end work
+end script
+
+script StoneBeat
+   work
+      wait until boat.round() = stones_come
+      teller.tell(stone_story)
+      await stage.bring(stones)
+      repeat until drum.is_here()
+         await stones.strike(loud, long_step)
+         await stones.strike(soft, long_step)
+         await stones.strike(soft, half)
+      end repeat
+   end work
+end script
+
+script StickBeat
+   work
+      wait until boat.round() = sticks_come
+      teller.tell(stick_story)
+      await stage.bring(sticks)
+      repeat until bow.is_here()
+         await sticks.rest(half)
+         await sticks.strike(loud, half)
+         await sticks.strike(soft, quarter)
+         await sticks.strike(soft, half)
+         await sticks.strike(loud, quarter)
+      end repeat
+   end work
+end script
+
+script LogBeat
+   work
+      wait until boat.round() = log_comes
+      teller.tell(log_story)
+      await stage.bring(log)
+      repeat until deer.is_near()
+         await log.strike(loud, long_step)
+         await log.strike(soft, quarter)
+         await log.strike(loud, one_second)
+      end repeat
+   end work
+end script
+
+script KeepFire
+   work
+      wait until boat.round() = fire_comes
+      teller.tell(fire_story)
+      await stage.bring(fire)
+      # The others stop with the boat. It does not.
+      repeat until curtain.is_closed()
+         await fire.burn(whole)
+      end repeat
+   end work
+end script
+
+# Whoever gathers brings something home that sounds.
+script RattleBeat
+   work
+      wait until boat.round() = rattle_comes
+      teller.tell(rattle_story)
+      await stage.bring(rattle)
+      repeat until boat.is_still()
+         await rattle.shake(soft, quarter)
+         await rattle.shake(soft, quarter)
+         await rattle.shake(loud, half)
+      end repeat
+   end work
+end script
+
+# One string, and a deer that lies down. After that the string is only for playing.
+script Hunt
+   work
+      wait until boat.round() = bow_comes
+      teller.tell(bow_story)
+      await stage.bring(bow)
+      await deer.come(two_rounds)
+      await somebody.aim(whole)
+      await bow.pluck(low_re, whole)
+      await deer.lie_down(whole)
+      teller.tell(deer_story)
+      await deer.become_stars(whole)
+      wait until boat.round() = bow_plays
+      repeat until boat.is_still()
+         await bow.pluck(low_re, long_step)
+         await bow.pluck(low_re, quarter)
+         await bow.pluck(low_la, one_second)
+      end repeat
+   end work
+end script
+
+# The same tune three times, and silence behind each. The third time the drum is there. It is good that a flute has to breathe.
+script FirstBreath
+   work
+      wait until boat.round() = flute_comes
+      teller.tell(flute_story)
+      await stage.make(flute, deer)
+      repeat breath_count.turn
+         await flute.play(re, one_second)
+         await flute.play(sol, half)
+         await flute.play(la, half)
+         await flute.play(high_do, one_second)
+         await flute.play(la, half)
+         await flute.play(sol, half)
+         await flute.play(fa, one_second)
+         await flute.play(re, whole)
+         await flute.rest(one_second)
+         await flute.rest(two_rounds)
+      end repeat
+   end work
+end script
+
+# Without the deer there is no skin. The stones stop when the drum is there. Their beat goes on in it.
+script DrumBeat
+   work
+      wait until boat.round() = drum_comes
+      teller.tell(drum_story)
+      await stage.make(drum, deer)
+      repeat until boat.is_still()
+         await drum.dum(quarter)
+         await drum.tek(half)
+         await drum.tek(quarter)
+         await drum.dum(half)
+         await drum.tek(half)
+      end repeat
+   end work
+end script

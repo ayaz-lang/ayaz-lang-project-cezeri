@@ -1,0 +1,62 @@
+{
+  "start_button": "Start",
+  "again_button": "Again",
+  "it_has_sound": "It has sound.",
+  "age_name": "The first age",
+  "nobody_looked": "Stopped, because nobody looked.",
+  "named_after": [
+    "Ismail al-Jazari",
+    "Eight hundred years ago he built musicians that played by themselves.",
+    "https://en.wikipedia.org/wiki/Ismail_al-Jazari"
+  ],
+  "boat_story": [
+    "The boat that plays by itself",
+    "The four copper musicians of Ismail al-Jazari played in a boat on the pool of the Artuqid palace. Water turns a wheel, and pegs on the axle lift their arms. Where the pegs stand decides the beat."
+  ],
+  "sky_story": [
+    "Somebody looked up",
+    "It was getting dark, and there were more stars than anybody could count."
+  ],
+  "stone_story": [
+    "Stone on stone",
+    "Two stones, two hands, and a beat."
+  ],
+  "stick_story": [
+    "Wood answers",
+    "Stone is bright, wood is warm. With two voices it is a conversation."
+  ],
+  "log_story": [
+    "A hollow tree",
+    "It is deep, and one feels it in the belly. Now it is music."
+  ],
+  "fire_story": [
+    "The fire stays",
+    "It keeps no beat. It goes on below everything, and it will not go out until the last page."
+  ],
+  "rattle_story": [
+    "Whoever gathers",
+    "The gourd was dry, and its seeds were still in it. Somebody shook it. A gourd rots, so nobody knows how old this is."
+  ],
+  "bow_story": [
+    "The bow sounds",
+    "The hunter let the string go and heard a note. Stone tips from a cave in South Africa suggest that arrows are more than 60,000 years old."
+  ],
+  "deer_story": [
+    "Nothing was wasted",
+    "The meat fed them and the coat kept them warm. The bone and the skin will sound."
+  ],
+  "flute_story": [
+    "The first breath",
+    "Somebody made holes in a bone and blew. Bone flutes older than 35,000 years were found in caves of southern Germany."
+  ],
+  "drum_story": [
+    "The skin speaks",
+    "They stretched the skin over a ring of wood. Dum in the middle, tek at the edge. The beat played here is called duyek, and it is still played today. Nobody knows how old the first drum is, because skin rots."
+  ],
+  "who_dreamed_it": [
+    "The dream world of Alper Atay",
+    "Made with Claude.",
+    "Ayaz played all that you saw and heard.",
+    "Code the coming ages yourself"
+  ]
+}

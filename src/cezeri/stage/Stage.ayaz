@@ -1,0 +1,109 @@
+package @cezeri.@stage
+
+# Who stands on the stage, and what one can say to them. How it looks and sounds nobody knows here; the page in the browser does that.
+
+# Before the show it is closed, and at its end it closes again.
+type Curtain
+   event opened
+   fun close(Time length)
+   fun Bool is_closed()
+end type
+
+# Above everything, from the beginning to the end.
+type Sky
+   fun appear(Time length)
+end type
+
+# Somebody. Nobody knows his name, and it could be anybody.
+type Human
+   fun sit()
+   fun rise(Time length)
+   fun look_up(Time length)
+   # He draws his bow. When it sounds, he lowers it.
+   fun aim(Time length)
+end type
+
+# It comes over the hill, and when the bow has sounded it lies down by itself. Nobody sees a wound. Then it goes up to the stars and stays there.
+type Deer
+   fun come(Time length)
+   fun Bool is_near()
+   fun lie_down(Time length)
+   fun become_stars(Time length)
+end type
+
+# The boat that Ismail al-Jazari, in Turkish İsmail el-Cezerî, built eight hundred years ago. Water turns an axle with pegs, and the pegs lift the arms of four musicians. All keep time by it.
+type Boat
+   # The bucket is full and tips over, and the water runs.
+   fun wake_up(Time length)
+   # From the middle to its place above the stage.
+   fun rise(Time length)
+   # The axle turns so many rounds.
+   fun play(Number rounds)
+   fun Number round()
+   fun Bool is_still()
+   event turned
+end type
+
+# One thing to tell. Here it has only a name; its words stand in the folder 'words', in one file for each language, under the same name.
+type Story
+
+# It stands beside the stage and tells the story, in the language that whoever looks has chosen.
+type Teller
+   fun tell(Story what)
+end type
+
+# Whoever can be brought on the stage. To be silent for a while is an order too, as it is in written music.
+trait Player
+   fun Bool is_here()
+   fun rest(Time length)
+end trait
+
+# The line that says 'bring' flies there itself, and at the next round of the boat it becomes what it speaks of.
+type Stage
+   fun bring(Player who)
+   # The same, but what it is made of comes from the deer.
+   fun make(Player who, Deer giver)
+   # In the middle, in front of the stars. The first line is large.
+   fun write(Story what)
+end type
+
+type Drum
+   trait Player
+   fun strike(Number strength, Time length)
+end type
+
+# A skin over a ring of wood. In the middle it says dum, at the edge tek.
+type HandDrum
+   trait Player
+   fun dum(Time length)
+   fun tek(Time length)
+end type
+
+# A dry gourd, and its seeds are still in it.
+type Rattle
+   trait Player
+   fun shake(Number strength, Time length)
+end type
+
+# The bow of a hunter. Its string sounds too, and the note is how often it trembles in a second.
+type Bow
+   trait Player
+   fun pluck(Number note, Time length)
+end type
+
+# One of the musicians on the boat. Its strings are of copper.
+type Harp
+   trait Player
+   fun pluck(Number note, Time length)
+end type
+
+type Fire
+   trait Player
+   fun burn(Time length)
+end type
+
+# The note is how often the air trembles in a second.
+type Flute
+   trait Player
+   fun play(Number note, Time length)
+end type

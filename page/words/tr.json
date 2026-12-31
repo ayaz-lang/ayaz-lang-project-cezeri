@@ -1,0 +1,62 @@
+{
+  "start_button": "Başla",
+  "again_button": "Yeniden",
+  "it_has_sound": "Sesi var.",
+  "age_name": "İlk çağ",
+  "nobody_looked": "Kimse bakmadığı için durdu.",
+  "named_after": [
+    "İsmail el-Cezerî",
+    "Sekiz yüz yıl önce kendi kendine çalan müzisyenler yaptı.",
+    "https://tr.wikipedia.org/wiki/Cezer%C3%AE"
+  ],
+  "boat_story": [
+    "Kendi kendine çalan kayık",
+    "İsmail el-Cezerî'nin dört bakır müzisyeni, Artuklu sarayının havuzunda yüzen bir kayıkta çalardı. Su bir çarkı döndürür, mildeki çiviler kolları kaldırır. Ritmi çivilerin yeri belirler."
+  ],
+  "sky_story": [
+    "Biri başını kaldırdı",
+    "Hava kararıyordu ve kimsenin sayamayacağı kadar çok yıldız vardı."
+  ],
+  "stone_story": [
+    "Taş taşa değdi",
+    "İki taş, iki el ve bir ritim."
+  ],
+  "stick_story": [
+    "Tahta cevap verdi",
+    "Taşın sesi parlak, tahtanınki sıcak. İki ses olunca sohbet başlar."
+  ],
+  "log_story": [
+    "İçi boş bir ağaç",
+    "Sesi derinden gelir, insan onu karnında duyar. Artık bu bir müzik."
+  ],
+  "fire_story": [
+    "Ateş hiç susmaz",
+    "Ritim tutmaz. Her şeyin altında çıtırdar ve son sayfaya kadar sönmez."
+  ],
+  "rattle_story": [
+    "Toplayıcının çıngırağı",
+    "Kabak kurumuş, tohumları içinde kalmıştı. Biri onu salladı. Kabak çürür, bu yüzden ne kadar eski olduğunu kimse bilmiyor."
+  ],
+  "bow_story": [
+    "Yay tınladı",
+    "Avcı kirişi çekip bıraktı ve bir ses duydu. Güney Afrika'da bir mağarada bulunan taş uçlar, okun 60 bin yıldan eski olabileceğini gösteriyor."
+  ],
+  "deer_story": [
+    "Hiçbir şey boşa gitmedi",
+    "Eti karın doyurdu, postu ısıttı. Kemiği ve derisi de ses olacak."
+  ],
+  "flute_story": [
+    "İlk nefes",
+    "Biri kemiğe delikler açtı ve üfledi. Almanya'nın güneyindeki mağaralarda 35 bin yıldan eski kemik flütler bulundu."
+  ],
+  "drum_story": [
+    "Deri konuştu",
+    "Avın derisini tahta bir kasnağa gerdiler. Ortası düm, kenarı tek. Burada çalan usulün adı düyek, bugün hâlâ vurulur. İlk davulun yaşını kimse bilmiyor, çünkü deri çürür."
+  ],
+  "who_dreamed_it": [
+    "Alper Atay'ın hayal dünyası",
+    "Claude ile yapıldı.",
+    "Gördüğün ve duyduğun her şeyi Ayaz oynattı.",
+    "Gelecek çağları sen de kodla"
+  ]
+}
